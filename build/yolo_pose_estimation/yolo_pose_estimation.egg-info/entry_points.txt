@@ -1,0 +1,3 @@
+[console_scripts]
+pose_node = yolo_pose_estimation.pose_node:main
+

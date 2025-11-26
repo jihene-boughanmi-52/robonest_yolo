@@ -1,0 +1,3 @@
+[console_scripts]
+video_node = yolo_object_detection.video_node:main
+

@@ -1,0 +1,16 @@
+[0.386s] Invoking command in '/home/jihenrobonest/ros2_yolov8_ws/build/yolo_object_detection': PYTHONPATH=/home/jihenrobonest/ros2_yolov8_ws/build/yolo_object_detection/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jihenrobonest/ros2_yolov8_ws/install/yolo_object_detection/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jihenrobonest/ros2_yolov8_ws/build/yolo_object_detection/build --no-deps
+[0.562s] running develop
+[0.646s] running egg_info
+[0.647s] writing yolo_object_detection.egg-info/PKG-INFO
+[0.647s] writing dependency_links to yolo_object_detection.egg-info/dependency_links.txt
+[0.647s] writing entry points to yolo_object_detection.egg-info/entry_points.txt
+[0.647s] writing requirements to yolo_object_detection.egg-info/requires.txt
+[0.648s] writing top-level names to yolo_object_detection.egg-info/top_level.txt
+[0.650s] reading manifest file 'yolo_object_detection.egg-info/SOURCES.txt'
+[0.651s] writing manifest file 'yolo_object_detection.egg-info/SOURCES.txt'
+[0.659s] running build_ext
+[0.659s] Creating /home/jihenrobonest/ros2_yolov8_ws/install/yolo_object_detection/lib/python3.10/site-packages/yolo-object-detection.egg-link (link to .)
+[0.659s] Installing video_node script to /home/jihenrobonest/ros2_yolov8_ws/install/yolo_object_detection/bin
+[0.659s] 
+[0.659s] Installed /home/jihenrobonest/ros2_yolov8_ws/build/yolo_object_detection
+[0.681s] Invoked command in '/home/jihenrobonest/ros2_yolov8_ws/build/yolo_object_detection' returned '0': PYTHONPATH=/home/jihenrobonest/ros2_yolov8_ws/build/yolo_object_detection/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/jihenrobonest/ros2_yolov8_ws/install/yolo_object_detection/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/jihenrobonest/ros2_yolov8_ws/build/yolo_object_detection/build --no-deps

@@ -1,0 +1,13 @@
+package.xml
+setup.cfg
+setup.py
+resource/yolo_pose_estimation
+yolo_pose_estimation/__init__.py
+yolo_pose_estimation/pose_node.py
+yolo_pose_estimation.egg-info/PKG-INFO
+yolo_pose_estimation.egg-info/SOURCES.txt
+yolo_pose_estimation.egg-info/dependency_links.txt
+yolo_pose_estimation.egg-info/entry_points.txt
+yolo_pose_estimation.egg-info/requires.txt
+yolo_pose_estimation.egg-info/top_level.txt
+yolo_pose_estimation.egg-info/zip-safe
