@@ -1,0 +1,15 @@
+# Videos
+*.avi
+*.mp4
+
+# Large binaries / wheels
+*.whl
+
+# Outputs
+video*_output/
+outputs/
+logs/
+
+# Python cache
+__pycache__/
+*.pyc
