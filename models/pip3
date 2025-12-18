@@ -1,0 +1,12 @@
+import onnx
+from onnxconverter_common import float16
+
+# Charger le modèle simplifié
+model_fp32 = onnx.load("yolo11n_simplified.onnx")
+
+# Convertir en FP16
+model_fp16 = float16.convert_float_to_float16(model_fp32, keep_io_types=True)
+
+# Sauvegarder
+onnx.save(model_fp16, "yolo11n_simplified_fp16.onnx")
+print("Conversion FP16 terminée !")

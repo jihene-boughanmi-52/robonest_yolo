@@ -1,7 +1,10 @@
 setup.cfg
 setup.py
 yolo_object_detection/__init__.py
+yolo_object_detection/camera_detection_node.py
+yolo_object_detection/video_node copy1.py
 yolo_object_detection/video_node.py
+yolo_object_detection/video_node_copy.py
 yolo_object_detection.egg-info/PKG-INFO
 yolo_object_detection.egg-info/SOURCES.txt
 yolo_object_detection.egg-info/dependency_links.txt

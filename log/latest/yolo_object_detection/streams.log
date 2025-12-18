@@ -1,0 +1,19 @@
+[2.552s] Invoking command in '/home/robonest/ros2_yolov8_ws/build/yolo_object_detection': PYTHONPATH=/home/robonest/ros2_yolov8_ws/build/yolo_object_detection/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/robonest/ros2_yolov8_ws/install/yolo_object_detection/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/robonest/ros2_yolov8_ws/build/yolo_object_detection/build --no-deps
+[3.197s] running develop
+[3.638s] running egg_info
+[3.638s] creating yolo_object_detection.egg-info
+[3.670s] writing yolo_object_detection.egg-info/PKG-INFO
+[3.670s] writing dependency_links to yolo_object_detection.egg-info/dependency_links.txt
+[3.671s] writing entry points to yolo_object_detection.egg-info/entry_points.txt
+[3.671s] writing requirements to yolo_object_detection.egg-info/requires.txt
+[3.671s] writing top-level names to yolo_object_detection.egg-info/top_level.txt
+[3.672s] writing manifest file 'yolo_object_detection.egg-info/SOURCES.txt'
+[3.738s] reading manifest file 'yolo_object_detection.egg-info/SOURCES.txt'
+[3.740s] writing manifest file 'yolo_object_detection.egg-info/SOURCES.txt'
+[3.774s] running build_ext
+[3.775s] Creating /home/robonest/ros2_yolov8_ws/install/yolo_object_detection/lib/python3.10/site-packages/yolo-object-detection.egg-link (link to .)
+[3.776s] Installing video_node script to /home/robonest/ros2_yolov8_ws/install/yolo_object_detection/lib/yolo_object_detection
+[3.777s] Installing video_node_copy script to /home/robonest/ros2_yolov8_ws/install/yolo_object_detection/lib/yolo_object_detection
+[3.777s] 
+[3.777s] Installed /home/robonest/ros2_yolov8_ws/build/yolo_object_detection
+[3.874s] Invoked command in '/home/robonest/ros2_yolov8_ws/build/yolo_object_detection' returned '0': PYTHONPATH=/home/robonest/ros2_yolov8_ws/build/yolo_object_detection/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/robonest/ros2_yolov8_ws/install/yolo_object_detection/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/robonest/ros2_yolov8_ws/build/yolo_object_detection/build --no-deps

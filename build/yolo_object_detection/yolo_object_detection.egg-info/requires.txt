@@ -1,4 +1,4 @@
+setuptools
 numpy
 opencv-python
-setuptools
-ultralytics
+onnxruntime

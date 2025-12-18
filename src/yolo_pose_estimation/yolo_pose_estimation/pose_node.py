@@ -1,26 +1,23 @@
 #!/usr/bin/env python3
 import rclpy
 from rclpy.node import Node
+from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
 import cv2
 import numpy as np
 from ultralytics import YOLO
 import math
+import os
 
 # ----------------- CONFIGURATION -----------------
-PATH_POSE_MODEL = "yolov8s-pose"   # Modèle de pose pré-entraîné Ultralytics
-PATH_DETECT_MODEL = "yolov8s"      # Modèle de détection d’objets pré-entraîné
-VIDEO_IN = "/home/jihenrobonest/Vidéos/video1.mp4"
-VIDEO_OUT = "/home/jihenrobonest/Vidéos/video_pose_output.mp4"
-
+PATH_POSE_MODEL = "yolov8n-pose"
+PATH_DETECT_MODEL = "yolov8n"
 CONF_POSE = 0.2
 CONF_TABLE = 0.25
 ALLOWED_CLASSES = ["dining table"]
 PROX_TOL = 30
-W1 = 0.5  # Poids fallback distance
-W2 = 0.5  # Poids fallback direction
 
-# ----------------- UTILITAIRES -----------------
+# ----------------- UTILITIES -----------------
 def safe_get(kps, idx):
     if idx < 0 or idx >= len(kps): return None
     x, y = kps[idx][:2]
@@ -71,38 +68,46 @@ def draw_skeleton(frame, kps, color):
         if not np.isnan(x) and not np.isnan(y):
             cv2.circle(frame, (int(x), int(y)), 4, color, -1)
 
-# ----------------- NODE ROS2 -----------------
+# ----------------- ROS2 NODE -----------------
 class PoseNode(Node):
     def __init__(self):
         super().__init__("pose_node")
         self.bridge = CvBridge()
         self.pose_model = YOLO(PATH_POSE_MODEL)
         self.table_model = YOLO(PATH_DETECT_MODEL)
-        self.cap = cv2.VideoCapture(VIDEO_IN)
-        if not self.cap.isOpened():
-            raise RuntimeError(f"Impossible d’ouvrir la vidéo {VIDEO_IN}")
-        W = int(self.cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-        H = int(self.cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-        FPS = self.cap.get(cv2.CAP_PROP_FPS) or 25.0
-        self.out = cv2.VideoWriter(VIDEO_OUT, cv2.VideoWriter_fourcc(*'mp4v'), FPS, (W,H))
         self.table_names = self.table_model.names
-        self.timer = self.create_timer(1.0/FPS, self.process_video)
 
-    def process_video(self):
-        ret, frame = self.cap.read()
-        if not ret:
-            self.get_logger().info("🎬 Fin de la vidéo. Arrêt du node.")
-            self.cleanup()
+        # Subscribe to camera topic
+        self.subscription = self.create_subscription(
+            Image,
+            "/camera/color/image_raw",
+            self.image_callback,
+            10
+        )
+
+        # Publisher for annotated frames
+        self.annotated_pub = self.create_publisher(
+            Image,
+            "/camera/pose_annotated",
+            10
+        )
+
+        self.get_logger().info("Pose node started.")
+
+    def image_callback(self, msg):
+        try:
+            frame = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
+        except Exception as e:
+            self.get_logger().error(f"CV Bridge error: {e}")
             return
 
-        # --- Détection tables ---
+        # --- Detect tables ---
         tables = []
         t_res_list = self.table_model.predict(source=frame, conf=CONF_TABLE, verbose=False)
         if len(t_res_list) > 0:
             r = t_res_list[0]
             if hasattr(r, "boxes") and r.boxes is not None:
                 xyxy = r.boxes.xyxy.cpu().numpy()
-                confs = r.boxes.conf.cpu().numpy()
                 cls_idxs = r.boxes.cls.cpu().numpy()
                 for i, box in enumerate(xyxy):
                     cls_name = self.table_names[int(cls_idxs[i])].lower()
@@ -114,13 +119,13 @@ class PoseNode(Node):
                         "center": ((x1+x2)/2, (y1+y2)/2)
                     })
 
-        # Dessiner tables
+        # Draw tables
         for t in tables:
             x1, y1, x2, y2 = map(int, map(round, t["bbox"]))
             cv2.rectangle(frame, (x1,y1), (x2,y2), (200,60,60), 2)
             cv2.putText(frame, t["id"], (x1, max(12,y1-6)), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (200,60,60), 2)
 
-        # --- Détection pose ---
+        # --- Detect pose ---
         people = []
         p_res_list = self.pose_model.predict(source=frame, conf=CONF_POSE, verbose=False)
         if len(p_res_list) > 0:
@@ -128,21 +133,18 @@ class PoseNode(Node):
             if hasattr(r, "keypoints") and r.keypoints is not None:
                 kps_all = r.keypoints.xy.cpu().numpy()
                 boxes = r.boxes.xyxy.cpu().numpy()
-                confs = r.boxes.conf.cpu().numpy()
                 for i in range(len(boxes)):
                     people.append({
                         "bbox": tuple(map(float, boxes[i])),
                         "kps": kps_all[i]
                     })
 
-        # --- Associer personne-table ---
+        # --- Associate person with table + draw skeleton ---
         for pid, person in enumerate(people, start=1):
             bbox = person["bbox"]
             kps = person["kps"]
             posture, color = detect_posture(kps, (bbox[3]-bbox[1])/frame.shape[0])
             assigned_table = None
-
-            # Simple association par proximité
             if posture=="Sitting":
                 bottom_kps = [safe_get(kps,i) for i in [11,12,13,14,15,16]]
                 for t in tables:
@@ -154,7 +156,7 @@ class PoseNode(Node):
                             break
                     if assigned_table: break
 
-            # --- Dessiner personne + skeleton ---
+            # Draw person + skeleton
             x1, y1, x2, y2 = map(int, map(round, bbox))
             cv2.rectangle(frame, (x1,y1), (x2,y2), color, 2)
             draw_skeleton(frame, kps, color)
@@ -165,25 +167,25 @@ class PoseNode(Node):
                 txt += " -> None"
             cv2.putText(frame, txt, (x1,max(12,y1-6)), cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
 
-        # --- Affichage + sortie vidéo ---
-        self.out.write(frame)
-        cv2.imshow("Pose Estimation", frame)
-        if cv2.waitKey(1) & 0xFF==27:  # ESC pour quitter
-            self.cleanup()
+        # --- Publish + optionally show ---
+        annotated_msg = self.bridge.cv2_to_imgmsg(frame, encoding="bgr8")
+        self.annotated_pub.publish(annotated_msg)
 
-    def cleanup(self):
-        self.timer.cancel()
-        self.cap.release()
-        self.out.release()
-        cv2.destroyAllWindows()
-        self.destroy_node()
-        rclpy.shutdown()
+        if "DISPLAY" in os.environ:
+            cv2.imshow("Pose Estimation", frame)
+            cv2.waitKey(1)
 
-# ----------------- MAIN -----------------
 def main():
     rclpy.init()
     node = PoseNode()
-    rclpy.spin(node)
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+        cv2.destroyAllWindows()
 
 if __name__=="__main__":
     main()

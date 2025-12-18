@@ -1,12 +1,6 @@
-source;share/yolo_object_detection/hook/path.ps1
-source;share/yolo_object_detection/hook/path.dsv
-source;share/yolo_object_detection/hook/path.sh
 source;share/yolo_object_detection/hook/pythonpath.ps1
 source;share/yolo_object_detection/hook/pythonpath.dsv
 source;share/yolo_object_detection/hook/pythonpath.sh
-source;share/yolo_object_detection/hook/pythonscriptspath.ps1
-source;share/yolo_object_detection/hook/pythonscriptspath.dsv
-source;share/yolo_object_detection/hook/pythonscriptspath.sh
 source;share/yolo_object_detection/hook/ament_prefix_path.ps1
 source;share/yolo_object_detection/hook/ament_prefix_path.dsv
 source;share/yolo_object_detection/hook/ament_prefix_path.sh
